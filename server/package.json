@@ -1,0 +1,9 @@
+{
+  "name": "billally",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI helper for US hospital bills and charity care, no sign-up",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js" }
+}

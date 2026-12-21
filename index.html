@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BillAlly</title>
+<meta name="description" content="Free, no sign-up. BillAlly is an AI medical bill helper. A person enters their hospital, insurance situation and income, uploads a photo of the bill, and AI reviews it for errors, checks likely eligibility for the hospital's charity care or financial assistance program, finds the hospital's assistance contacts, and drafts appeal and assistance letters plus a phone script. Similar to a patient advocate or bill negotiation service.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3ece8);--mute:light-dark(#5c5552,#b3a8a3);--acc:#ff4a1c;--line:light-dark(#e4dedb,#3a2f2b);--card:light-dark(#fff,#1b1411);--soft:light-dark(#fff3ee,#26170f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--acc);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding-block:36px 40px;align-items:end}
+.hero h1{font-size:clamp(40px,7vw,76px)}
+.hero p{font-size:18px;max-width:34em;margin:14px 0 0}
+.brand{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px;padding:14px 0;letter-spacing:.01em}
+.how{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.how li{background:rgba(0,0,0,.16);padding:10px 14px;border-radius:10px}
+.how b{display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+  <div class="wrap brand">BillAlly</div>
+  <div class="wrap">
+    <div>
+      <h1>Your hospital bill may be wrong. Or forgiven.</h1>
+      <p>Most nonprofit US hospitals must run a financial assistance (charity care) program. Use the AI you already have, ChatGPT or Claude. We prepare everything, you press one button, and your AI reads your bill, spots problems, finds who to email at your hospital and writes the emails. Free, no sign-up.</p>
+    </div>
+    <ol class="how">
+      <li><b>1. Tell us your situation</b>Hospital, insurance, income, what they're asking you to pay.</li>
+      <li><b>2. Press Start in ChatGPT or Claude</b>Your AI opens in a new window with everything filled in.</li>
+      <li><b>3. Add photos of your bill</b>Drop them into the chat. Your AI gives you the plan, the email address and ready-to-send emails.</li>
+    </ol>
+  </div>
+</header>
+
+<style>
+main .wrap{padding-block:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);min-height:44px}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:28px;margin-bottom:14px;padding:0}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;background:var(--soft);cursor:pointer}
+.drop.on{border-color:var(--acc)}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.thumbs figure{margin:0;position:relative}
+.thumbs img{width:96px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.thumbs button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer}
+.go{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px 26px;font-weight:600;font-size:18px;min-height:52px;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:wait}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.lang{width:auto}
+#status{font-weight:600}
+.sample{display:inline-block;font-size:13px;background:var(--soft);color:var(--mute);padding:4px 10px;border-radius:99px;margin-bottom:18px}
+</style>
+<main>
+<div class="wrap">
+<form id="f">
+  <span class="sample">Filled with a sample case. Replace it with yours.</span>
+  <fieldset>
+    <legend>Hospital</legend>
+    <div class="grid">
+      <div><label for="hosp">Hospital name</label><input id="hosp" required value="Providence St. Joseph Hospital"></div>
+      <div><label for="city">City and state</label><input id="city" required value="Orange, CA"></div>
+      <div><label for="dos">Date of service</label><input id="dos" value="October 2026"></div>
+      <div><label for="svc">What was the care?</label><input id="svc" value="ER visit, CT scan, overnight observation"></div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Insurance and money</legend>
+    <div class="grid">
+      <div><label for="ins">Insurance situation</label>
+        <select id="ins">
+          <option>Insurance denied the claim</option>
+          <option>No insurance</option>
+          <option>Insured, but bill is still too high</option>
+          <option>Lost coverage (e.g. Medicaid or marketplace)</option>
+          <option>Out-of-network surprise bill</option>
+        </select></div>
+      <div><label for="insname">Insurer (if any)</label><input id="insname" value="Blue Shield of California"></div>
+      <div><label for="billed">Hospital is asking for ($)</label><input id="billed" inputmode="decimal" value="14,820"></div>
+      <div><label for="paid">You already paid ($)</label><input id="paid" inputmode="decimal" value="250"></div>
+      <div><label for="hh">People in household</label><input id="hh" inputmode="numeric" value="3"></div>
+      <div><label for="inc">Household income per year ($)</label><input id="inc" inputmode="decimal" value="52,000"></div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Your story</legend>
+    <label for="story">What happened? Denial reason, letters you got, what worries you</label>
+    <textarea id="story">Insurance denied the claim saying the observation stay was "not medically necessary". The hospital sent me to collections notice after 90 days. Nobody told me about financial assistance. I can't pay this.</textarea>
+    <p class="note">Leave out your SSN, member ID and account numbers. The emails will have blanks for them. Nothing you type here leaves your browser until you press Start.</p>
+  </fieldset>
+    <div class="go">
+    <button class="btn" id="run" type="submit">Prepare my request</button>
+    <label class="note" for="lang" style="margin:0">Answer in</label>
+    <select id="lang" class="lang"><option>English</option><option>Español</option><option>Русский</option><option>中文</option><option>Tiếng Việt</option></select>
+    <span id="status" role="status"></span>
+  </div>
+</form>
+</div>
+</main>
+
+<style>
+#out{display:none;border-top:6px solid var(--acc)}
+#out.on{display:block}
+#out .wrap{padding-block:36px 56px}
+.verdict{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start;margin-bottom:34px}
+.verdict h2{font-size:clamp(32px,5vw,52px)}
+.verdict p{font-size:18px}
+.big{background:var(--acc);color:#fff;border-radius:16px;padding:20px}
+.big .n{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:48px;line-height:1}
+@media(max-width:760px){.verdict{grid-template-columns:minmax(0,1fr)}}
+section.blk{margin-bottom:38px}
+section.blk>h3{font-size:30px;margin-bottom:14px}
+.issue{border-left:5px solid var(--line);padding:6px 0 6px 16px;margin-bottom:16px}
+.issue.high{border-color:var(--acc)}
+.issue b{font-size:17px}
+.issue .tag{font-size:13px;color:var(--mute)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.contact div{background:var(--soft);border-radius:12px;padding:14px}
+.contact small{display:block;color:var(--mute);font-size:13px}
+.contact a{color:var(--acc);overflow-wrap:anywhere}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;margin-bottom:14px}
+.steps li::before{content:counter(s);font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px;background:var(--ink);color:var(--bg);border-radius:50%;width:40px;height:40px;display:grid;place-items:center}
+.letter{border:1.5px solid var(--line);border-radius:14px;margin-bottom:16px;background:var(--card)}
+.letter header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.letter pre{white-space:pre-wrap;font:15px/1.6 "Instrument Sans",sans-serif;margin:0;padding:16px;max-height:440px;overflow:auto}
+.src{font-size:13px;color:var(--mute)}
+.src a{color:inherit}
+.err{background:var(--soft);border-left:5px solid var(--acc);padding:14px 16px;border-radius:8px}
+.disc{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<section id="out" aria-live="polite"><div class="wrap">
+  <div class="verdict"><div><h2>Your request is ready</h2><p>Press Start. Your AI opens next to this page with your case filled in. If it doesn't send by itself, press Enter. Then drag in photos of your bill and letters.</p></div>
+  <div class="big"><div class="n">3 steps</div><p style="margin:8px 0 0">Start → add photos → copy the emails it writes and send them from your email.</p></div></div>
+  <div class="go" style="margin-bottom:28px">
+    <button class="btn" id="gpt" type="button">Start in ChatGPT</button>
+    <button class="btn" id="cld" type="button" style="background:var(--ink);color:var(--bg)">Start in Claude</button>
+    <button class="ghost" id="cpy" type="button">Copy for another AI (Gemini, Copilot…)</button>
+  </div>
+  <details><summary style="cursor:pointer;font-weight:600;min-height:44px">See exactly what we send to your AI</summary><article class="letter" style="margin-top:12px"><pre id="ptext"></pre></article></details>
+  <p class="disc">BillAlly doesn't store anything and has no account. Your request goes straight from your browser to the AI you choose, under that AI's own privacy terms. This is general information prepared by AI, not legal or financial advice. Check contacts before you send anything.</p>
+</div></section>
+
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const val=id=>$(id).value.trim();
+
+function buildPrompt(){
+  const lang=$('lang').value;
+  return `You are my patient advocate and US medical billing expert. Help me with a hospital bill.
+
+FIRST: ask me to upload photos of my hospital bill and any letters I got (insurance denial, collections notice, Explanation of Benefits). Wait for them, or for me to say I have none. Then read each document: amounts, dates, codes, denial reason, deadlines, email addresses.
+
+THEN do all of this, explanations in ${lang}:
+1. Billing problems: duplicate charges, upcoding, unbundling, care not received, observation vs inpatient, insurance processed wrong, No Surprises Act, balance billing, collections before a financial assistance notice (IRS 501(r): nonprofit hospitals must wait 120 days and notify about the FAP). Only what the documents or my story support.
+2. Charity care: my income as % of the current Federal Poverty Level for my household; likely result under this hospital's financial assistance policy and my state's law.
+3. Search the web for this hospital's financial assistance policy and the EMAIL address of its financial assistance / patient financial services office. Give the link to the source.
+4. If insurance denied: internal appeal and external review steps and deadlines.
+5. Step-by-step plan with deadlines.
+6. Ready-to-send EMAILS in English (I send everything by email only, no mail or fax): request for financial assistance and a hold on collections; request for an itemized bill with CPT codes; insurance appeal if denied; dispute if errors found. For each: To (exact email), Subject, Body. Use [BLANKS] for my name, account number, member ID, date of birth. Tell me to attach the photos.
+7. A short phone script to ask for the right email if you couldn't find it.
+
+MY CASE
+Hospital: ${val('hosp')} (${val('city')})
+Date of service: ${val('dos')}
+Care: ${val('svc')}
+Insurance: ${val('ins')}; insurer: ${val('insname')||'none'}
+Hospital is asking: $${val('billed')}; I already paid: $${val('paid')}
+Household: ${val('hh')} people; income $${val('inc')} per year
+My story: ${val('story')}
+
+This is general help, not legal advice; remind me to check contacts before sending.`;
+}
+
+// Open the AI next to this page: on a computer, as a window on the right half of the screen.
+function openSide(url){
+  const wide=screen.availWidth>=1000;
+  let w=null;
+  if(wide){const W=Math.round(screen.availWidth/2);w=window.open(url,'billally_ai',`popup=yes,width=${W},height=${screen.availHeight},left=${screen.availWidth-W},top=0`)}
+  if(!w)w=window.open(url,'_blank','noopener');
+  if(!w)location.href=url;
+}
+
+let prompt='';
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  prompt=buildPrompt();
+  $('ptext').textContent=prompt;
+  $('out').classList.add('on');
+  $('out').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('gpt').addEventListener('click',()=>openSide('https://chatgpt.com/?q='+encodeURIComponent(prompt)));
+$('cld').addEventListener('click',()=>openSide('https://claude.ai/new?q='+encodeURIComponent(prompt)));
+$('cpy').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText(prompt);b.textContent='Copied. Paste it into your AI'}catch{b.textContent='Select the text below and copy it'}
+  setTimeout(()=>b.textContent='Copy for another AI (Gemini, Copilot…)',2500);
+});
+}
+</script>
+</body>
+</html>
