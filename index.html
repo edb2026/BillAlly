@@ -26,23 +26,26 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding-block:36px 40px;align-items:end}
 .hero h1{font-size:clamp(40px,7vw,76px)}
 .hero p{font-size:18px;max-width:34em;margin:14px 0 0}
-.brand{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px;padding:14px 0;letter-spacing:.01em}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px;padding:14px 0;letter-spacing:.01em}
 .how{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .how li{background:rgba(0,0,0,.16);padding:10px 14px;border-radius:10px}
 .how b{display:block}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.sw select{width:auto;font:600 15px "Instrument Sans",sans-serif;background:rgba(0,0,0,.18);color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:10px;padding:8px 10px;min-height:44px}
+.sw option{color:#111}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 <header class="hero">
-  <div class="wrap brand">BillAlly</div>
+  <div class="wrap brand"><span>BillAlly</span><label class="sw"><span class="vh" data-i18n="site_lang">Language</span><select id="uilang" aria-label="Language"><option value="en">English</option></select></label></div>
   <div class="wrap">
     <div>
-      <h1>Your hospital bill may be wrong. Or forgiven.</h1>
-      <p>Most nonprofit US hospitals must run a financial assistance (charity care) program. Use the AI you already have, ChatGPT or Claude. We prepare everything, you press one button, and your AI reads your bill, spots problems, finds who to email at your hospital and writes the emails. Free, no sign-up.</p>
+      <h1 data-i18n="h1">Your hospital bill may be wrong. Or forgiven.</h1>
+      <p data-i18n="hero_p">Most nonprofit US hospitals must run a financial assistance (charity care) program. Use the AI you already have, ChatGPT or Claude. We prepare everything, you press one button, and your AI reads your bill, spots problems, finds who to email at your hospital and writes the emails. Free, no sign-up.</p>
     </div>
     <ol class="how">
-      <li><b>1. Tell us your situation</b>Hospital, insurance, income, what they're asking you to pay.</li>
-      <li><b>2. Press Start in ChatGPT or Claude</b>Your AI opens in a new window with everything filled in.</li>
-      <li><b>3. Add photos of your bill</b>Drop them into the chat. Your AI gives you the plan, the email address and ready-to-send emails.</li>
+      <li><b data-i18n="how1_t">1. Tell us your situation</b><span data-i18n="how1_d">Hospital, insurance, income, what they're asking you to pay.</span></li>
+      <li><b data-i18n="how2_t">2. Press Start in ChatGPT or Claude</b><span data-i18n="how2_d">Your AI opens in a new window with everything filled in.</span></li>
+      <li><b data-i18n="how3_t">3. Add photos of your bill</b><span data-i18n="how3_d">Drop them into the chat. Your AI gives you the plan, the email address and ready-to-send emails.</span></li>
     </ol>
   </div>
 </header>
@@ -73,44 +76,44 @@ legend{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:2
 <main>
 <div class="wrap">
 <form id="f">
-  <span class="sample">Filled with a sample case. Replace it with yours.</span>
+  <span class="sample" data-i18n="sample">Filled with a sample case. Replace it with yours.</span>
   <fieldset>
-    <legend>Hospital</legend>
+    <legend data-i18n="lg_hospital">Hospital</legend>
     <div class="grid">
-      <div><label for="hosp">Hospital name</label><input id="hosp" required value="Providence St. Joseph Hospital"></div>
-      <div><label for="city">City and state</label><input id="city" required value="Orange, CA"></div>
-      <div><label for="dos">Date of service</label><input id="dos" value="October 2026"></div>
-      <div><label for="svc">What was the care?</label><input id="svc" value="ER visit, CT scan, overnight observation"></div>
+      <div><label for="hosp" data-i18n="l_hosp">Hospital name</label><input id="hosp" required value="Providence St. Joseph Hospital"></div>
+      <div><label for="city" data-i18n="l_city">City and state</label><input id="city" required value="Orange, CA"></div>
+      <div><label for="dos" data-i18n="l_dos">Date of service</label><input id="dos" value="October 2026"></div>
+      <div><label for="svc" data-i18n="l_svc">What was the care?</label><input id="svc" value="ER visit, CT scan, overnight observation"></div>
     </div>
   </fieldset>
   <fieldset>
-    <legend>Insurance and money</legend>
+    <legend data-i18n="lg_money">Insurance and money</legend>
     <div class="grid">
-      <div><label for="ins">Insurance situation</label>
+      <div><label for="ins" data-i18n="l_ins">Insurance situation</label>
         <select id="ins">
-          <option>Insurance denied the claim</option>
-          <option>No insurance</option>
-          <option>Insured, but bill is still too high</option>
-          <option>Lost coverage (e.g. Medicaid or marketplace)</option>
-          <option>Out-of-network surprise bill</option>
+          <option value="Insurance denied the claim" data-i18n="ins1">Insurance denied the claim</option>
+          <option value="No insurance" data-i18n="ins2">No insurance</option>
+          <option value="Insured, but bill is still too high" data-i18n="ins3">Insured, but bill is still too high</option>
+          <option value="Lost coverage (e.g. Medicaid or marketplace)" data-i18n="ins4">Lost coverage (e.g. Medicaid or marketplace)</option>
+          <option value="Out-of-network surprise bill" data-i18n="ins5">Out-of-network surprise bill</option>
         </select></div>
-      <div><label for="insname">Insurer (if any)</label><input id="insname" value="Blue Shield of California"></div>
-      <div><label for="billed">Hospital is asking for ($)</label><input id="billed" inputmode="decimal" value="14,820"></div>
-      <div><label for="paid">You already paid ($)</label><input id="paid" inputmode="decimal" value="250"></div>
-      <div><label for="hh">People in household</label><input id="hh" inputmode="numeric" value="3"></div>
-      <div><label for="inc">Household income per year ($)</label><input id="inc" inputmode="decimal" value="52,000"></div>
+      <div><label for="insname" data-i18n="l_insname">Insurer (if any)</label><input id="insname" value="Blue Shield of California"></div>
+      <div><label for="billed" data-i18n="l_billed">Hospital is asking for ($)</label><input id="billed" inputmode="decimal" value="14,820"></div>
+      <div><label for="paid" data-i18n="l_paid">You already paid ($)</label><input id="paid" inputmode="decimal" value="250"></div>
+      <div><label for="hh" data-i18n="l_hh">People in household</label><input id="hh" inputmode="numeric" value="3"></div>
+      <div><label for="inc" data-i18n="l_inc">Household income per year ($)</label><input id="inc" inputmode="decimal" value="52,000"></div>
     </div>
   </fieldset>
   <fieldset>
-    <legend>Your story</legend>
-    <label for="story">What happened? Denial reason, letters you got, what worries you</label>
+    <legend data-i18n="lg_story">Your story</legend>
+    <label for="story" data-i18n="l_story">What happened? Denial reason, letters you got, what worries you</label>
     <textarea id="story">Insurance denied the claim saying the observation stay was "not medically necessary". The hospital sent me to collections notice after 90 days. Nobody told me about financial assistance. I can't pay this.</textarea>
-    <p class="note">Leave out your SSN, member ID and account numbers. The emails will have blanks for them. Nothing you type here leaves your browser until you press Start.</p>
+    <p class="note" data-i18n="note_privacy">Leave out your SSN, member ID and account numbers. The emails will have blanks for them. Nothing you type here leaves your browser until you press Start.</p>
   </fieldset>
     <div class="go">
-    <button class="btn" id="run" type="submit">Prepare my request</button>
-    <label class="note" for="lang" style="margin:0">Answer in</label>
-    <select id="lang" class="lang"><option>English</option><option>Español</option><option>Русский</option><option>中文</option><option>Tiếng Việt</option></select>
+    <button class="btn" id="run" type="submit" data-i18n="btn_prepare">Prepare my request</button>
+    <label class="note" for="lang" style="margin:0" data-i18n="l_answer">AI answers in</label>
+    <select id="lang" class="lang"><option value="English">English</option></select>
     <span id="status" role="status"></span>
   </div>
 </form>
@@ -149,15 +152,15 @@ section.blk>h3{font-size:30px;margin-bottom:14px}
 .disc{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
 </style>
 <section id="out" aria-live="polite"><div class="wrap">
-  <div class="verdict"><div><h2>Your request is ready</h2><p>Press Start. Your AI opens next to this page with your case filled in. If it doesn't send by itself, press Enter. Then drag in photos of your bill and letters.</p></div>
-  <div class="big"><div class="n">3 steps</div><p style="margin:8px 0 0">Start → add photos → copy the emails it writes and send them from your email.</p></div></div>
+  <div class="verdict"><div><h2 data-i18n="ready_h">Your request is ready</h2><p data-i18n="ready_p">Press Start. Your AI opens next to this page with your case filled in. If it doesn't send by itself, press Enter. Then drag in photos of your bill and letters.</p></div>
+  <div class="big"><div class="n" data-i18n="steps_n">3 steps</div><p style="margin:8px 0 0" data-i18n="steps_p">Start → add photos → copy the emails it writes and send them from your email.</p></div></div>
   <div class="go" style="margin-bottom:28px">
-    <button class="btn" id="gpt" type="button">Start in ChatGPT</button>
-    <button class="btn" id="cld" type="button" style="background:var(--ink);color:var(--bg)">Start in Claude</button>
-    <button class="ghost" id="cpy" type="button">Copy for another AI (Gemini, Copilot…)</button>
+    <button class="btn" id="gpt" type="button" data-i18n="btn_gpt">Start in ChatGPT</button>
+    <button class="btn" id="cld" type="button" style="background:var(--ink);color:var(--bg)" data-i18n="btn_cld">Start in Claude</button>
+    <button class="ghost" id="cpy" type="button" data-i18n="btn_copy">Copy for another AI (Gemini, Copilot…)</button>
   </div>
-  <details><summary style="cursor:pointer;font-weight:600;min-height:44px">See exactly what we send to your AI</summary><article class="letter" style="margin-top:12px"><pre id="ptext"></pre></article></details>
-  <p class="disc">BillAlly doesn't store anything and has no account. Your request goes straight from your browser to the AI you choose, under that AI's own privacy terms. This is general information prepared by AI, not legal or financial advice. Check contacts before you send anything.</p>
+  <details><summary style="cursor:pointer;font-weight:600;min-height:44px" data-i18n="see_prompt">See exactly what we send to your AI</summary><article class="letter" style="margin-top:12px"><pre id="ptext"></pre></article></details>
+  <p class="disc" data-i18n="disc">BillAlly doesn't store anything and has no account. Your request goes straight from your browser to the AI you choose, under that AI's own privacy terms. This is general information prepared by AI, not legal or financial advice. Check contacts before you send anything.</p>
 </div></section>
 
 
@@ -167,7 +170,7 @@ const $=id=>document.getElementById(id);
 const val=id=>$(id).value.trim();
 
 function buildPrompt(){
-  const lang=$('lang').value;
+  const lang=$('lang').value||'English';
   return `You are my patient advocate and US medical billing expert. Help me with a hospital bill.
 
 FIRST: ask me to upload photos of my hospital bill and any letters I got (insurance denial, collections notice, Explanation of Benefits). Wait for them, or for me to say I have none. Then read each document: amounts, dates, codes, denial reason, deadlines, email addresses.
@@ -202,6 +205,35 @@ function openSide(url){
   if(!w)location.href=url;
 }
 
+
+// ---------- Languages ----------
+// To add a language: put lang/xx.json next to en.json and add one line to lang/languages.json.
+const EN={};document.querySelectorAll('[data-i18n]').forEach(e=>EN[e.dataset.i18n]=e.textContent);
+EN.copied='Copied. Paste it into your AI';EN.copy_fail='Select the text below and copy it';
+let STR=EN,LANGS=[{code:'en',name:'English',ai:'English',dir:'ltr'}];
+const T=k=>STR[k]||EN[k]||'';
+const store={get(){try{return localStorage.getItem('billally_lang')}catch{return null}},set(v){try{localStorage.setItem('billally_lang',v)}catch{}}};
+async function setLang(code,save){
+  const L=LANGS.find(l=>l.code===code)||LANGS[0];
+  STR=EN;
+  if(L.code!=='en'){try{const r=await fetch(`lang/${L.code}.json`);if(r.ok)STR=await r.json()}catch{}}
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const t=T(e.dataset.i18n);if(t)e.textContent=t});
+  document.documentElement.lang=L.code;document.documentElement.dir=L.dir||'ltr';
+  $('uilang').value=L.code;$('lang').value=L.ai;
+  if(save)store.set(L.code);
+  const u=new URL(location.href);if(L.code==='en')u.searchParams.delete('lang');else u.searchParams.set('lang',L.code);try{history.replaceState(null,'',u)}catch{}
+}
+(async()=>{
+  try{const r=await fetch('lang/languages.json');if(r.ok)LANGS=await r.json()}catch{}
+  $('uilang').innerHTML=LANGS.map(l=>`<option value="${l.code}">${l.name}</option>`).join('');
+  $('lang').innerHTML=LANGS.map(l=>`<option value="${l.ai}">${l.name}</option>`).join('');
+  const q=new URLSearchParams(location.search).get('lang');
+  const nav=(navigator.languages||[navigator.language||'en']).map(x=>x.toLowerCase().split('-')[0]);
+  const pick=[q,store.get(),...nav].find(c=>c&&LANGS.some(l=>l.code===c))||'en';
+  await setLang(pick,false);
+})();
+$('uilang').addEventListener('change',e=>setLang(e.target.value,true));
+
 let prompt='';
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
@@ -214,8 +246,8 @@ $('gpt').addEventListener('click',()=>openSide('https://chatgpt.com/?q='+encodeU
 $('cld').addEventListener('click',()=>openSide('https://claude.ai/new?q='+encodeURIComponent(prompt)));
 $('cpy').addEventListener('click',async e=>{
   const b=e.currentTarget;
-  try{await navigator.clipboard.writeText(prompt);b.textContent='Copied. Paste it into your AI'}catch{b.textContent='Select the text below and copy it'}
-  setTimeout(()=>b.textContent='Copy for another AI (Gemini, Copilot…)',2500);
+  try{await navigator.clipboard.writeText(prompt);b.textContent=T('copied')}catch{b.textContent=T('copy_fail')}
+  setTimeout(()=>b.textContent=T('btn_copy'),2500);
 });
 }
 </script>

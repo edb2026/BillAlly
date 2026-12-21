@@ -1,0 +1,6 @@
+[
+  {"code": "en", "name": "English", "ai": "English", "dir": "ltr"},
+  {"code": "es", "name": "Español", "ai": "Spanish", "dir": "ltr"},
+  {"code": "ru", "name": "Русский", "ai": "Russian", "dir": "ltr"},
+  {"code": "zh", "name": "中文", "ai": "Simplified Chinese", "dir": "ltr"}
+]
