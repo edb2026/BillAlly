@@ -1,6 +1,12 @@
 [
   {"code": "en", "name": "English", "ai": "English", "dir": "ltr"},
   {"code": "es", "name": "Español", "ai": "Spanish", "dir": "ltr"},
+  {"code": "zh", "name": "中文", "ai": "Simplified Chinese", "dir": "ltr"},
+  {"code": "vi", "name": "Tiếng Việt", "ai": "Vietnamese", "dir": "ltr"},
+  {"code": "ko", "name": "한국어", "ai": "Korean", "dir": "ltr"},
+  {"code": "tl", "name": "Tagalog", "ai": "Tagalog", "dir": "ltr"},
+  {"code": "ar", "name": "العربية", "ai": "Arabic", "dir": "rtl"},
+  {"code": "hy", "name": "Հայերեն", "ai": "Armenian", "dir": "ltr"},
   {"code": "ru", "name": "Русский", "ai": "Russian", "dir": "ltr"},
-  {"code": "zh", "name": "中文", "ai": "Simplified Chinese", "dir": "ltr"}
+  {"code": "uk", "name": "Українська", "ai": "Ukrainian", "dir": "ltr"}
 ]

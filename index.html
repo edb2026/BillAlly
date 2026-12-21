@@ -24,13 +24,14 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 <style>
 .hero{background:var(--acc);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding-block:36px 40px;align-items:end}
-.hero h1{font-size:clamp(40px,7vw,76px)}
+.hero h1{font-size:clamp(34px,7vw,76px);overflow-wrap:break-word;hyphens:auto}
 .hero p{font-size:18px;max-width:34em;margin:14px 0 0}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px;padding:14px 0;letter-spacing:.01em}
 .how{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .how li{background:rgba(0,0,0,.16);padding:10px 14px;border-radius:10px}
 .how b{display:block}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .wrap.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px}
 .sw select{width:auto;font:600 15px "Instrument Sans",sans-serif;background:rgba(0,0,0,.18);color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:10px;padding:8px 10px;min-height:44px}
 .sw option{color:#111}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
