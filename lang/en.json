@@ -41,5 +41,17 @@
   "copied": "Copied. Paste it into your AI",
   "copy_fail": "Select the text below and copy it",
   "see_prompt": "See exactly what we send to your AI",
-  "disc": "BillAlly doesn't store anything and has no account. Your request goes straight from your browser to the AI you choose, under that AI's own privacy terms. This is general information prepared by AI, not legal or financial advice. Check contacts before you send anything."
+  "disc": "BillAlly doesn't store anything and has no account. Your request goes straight from your browser to the AI you choose, under that AI's own privacy terms. This is general information prepared by AI, not legal or financial advice. Check contacts before you send anything.",
+  "scan_t": "Fastest: take a photo of your bill",
+  "scan_d": "We read it and fill in the form for you. Check the result, then press Prepare.",
+  "btn_photo": "Take a photo",
+  "btn_file": "Choose photos",
+  "scan_note": "The photo is read right on your phone or computer. It is not uploaded anywhere.",
+  "scan_or": "Or fill in the form yourself",
+  "scan_load": "Getting the reader ready…",
+  "scan_read": "Reading page {i} of {n}… {p}%",
+  "scan_done": "Filled {n} fields from your bill. Check them, highlighted in orange, and fix anything that's wrong.",
+  "scan_none": "We couldn't read the details. Try a sharper photo in good light, flat and straight, or fill in the form yourself.",
+  "scan_fail": "The reader couldn't start. Check your internet connection and try again, or fill in the form yourself.",
+  "scan_more": "The bill doesn't show your household size and income: add them, they decide your discount."
 }

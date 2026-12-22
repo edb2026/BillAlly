@@ -41,5 +41,17 @@
   "copied": "Nakopya na. I-paste sa AI mo",
   "copy_fail": "Piliin ang teksto sa ibaba at kopyahin",
   "see_prompt": "Tingnan kung ano mismo ang ipinapadala namin sa AI mo",
-  "disc": "Walang iniimbak ang BillAlly at walang account. Direktang pupunta ang request mo mula sa browser papunta sa AI na pinili mo, sa ilalim ng sariling privacy terms ng AI na iyon. Pangkalahatang impormasyon ito na inihanda ng AI, hindi legal o pinansyal na payo. Suriin ang mga contact bago magpadala."
+  "disc": "Walang iniimbak ang BillAlly at walang account. Direktang pupunta ang request mo mula sa browser papunta sa AI na pinili mo, sa ilalim ng sariling privacy terms ng AI na iyon. Pangkalahatang impormasyon ito na inihanda ng AI, hindi legal o pinansyal na payo. Suriin ang mga contact bago magpadala.",
+  "scan_t": "Pinakamabilis: kunan ng litrato ang bill mo",
+  "scan_d": "Babasahin namin ito at pupunan ang form para sa iyo. Suriin ang resulta, saka pindutin ang Ihanda.",
+  "btn_photo": "Kumuha ng litrato",
+  "btn_file": "Pumili ng litrato",
+  "scan_note": "Binabasa ang litrato sa mismong phone o computer mo. Hindi ito ina-upload kahit saan.",
+  "scan_or": "O punan mo mismo ang form",
+  "scan_load": "Inihahanda ang reader…",
+  "scan_read": "Binabasa ang pahina {i} sa {n}… {p}%",
+  "scan_done": "Napunan ang {n} field mula sa bill mo. Suriin ang mga naka-orange at itama ang mali.",
+  "scan_none": "Hindi mabasa ang mga detalye. Subukan ang mas malinaw na litrato sa maliwanag na lugar, nakalapag at tuwid, o punan mo mismo ang form.",
+  "scan_fail": "Hindi nagsimula ang reader. Suriin ang internet mo at subukang muli, o punan mo mismo ang form.",
+  "scan_more": "Wala sa bill ang bilang ng tao sa bahay at ang kita mo: idagdag ang mga ito, dito nakasalalay ang diskwento mo."
 }

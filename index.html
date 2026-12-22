@@ -64,7 +64,7 @@ legend{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:2
 .drop.on{border-color:var(--acc)}
 .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .thumbs figure{margin:0;position:relative}
-.thumbs img{width:96px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.thumbs img{width:90px;height:116px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .thumbs button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer}
 .go{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px 26px;font-weight:600;font-size:18px;min-height:52px;cursor:pointer}
@@ -72,12 +72,38 @@ legend{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:2
 .ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
 .lang{width:auto}
 #status{font-weight:600}
+.scan{background:var(--soft);border:2px solid var(--acc);border-radius:18px;padding:22px;margin-bottom:22px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+.scan h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.scan p{margin:0 0 14px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+#scanmsg{font-weight:600;margin:6px 0}
+.or{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px;color:var(--mute);margin:4px 0 18px}
+.auto{border-color:var(--acc)!important;background:light-dark(#fff3ee,#2a1a12)!important}
+@media(max-width:760px){.scan{grid-template-columns:minmax(0,1fr)}}
 .sample{display:inline-block;font-size:13px;background:var(--soft);color:var(--mute);padding:4px 10px;border-radius:99px;margin-bottom:18px}
 </style>
 <main>
 <div class="wrap">
 <form id="f">
-  <span class="sample" data-i18n="sample">Filled with a sample case. Replace it with yours.</span>
+  <section class="scan" aria-labelledby="scan_h">
+    <div>
+      <h2 id="scan_h" data-i18n="scan_t">Fastest: take a photo of your bill</h2>
+      <p data-i18n="scan_d">We read it and fill in the form for you. Check the result, then press Prepare.</p>
+      <div class="go">
+        <button class="btn" type="button" id="b_cam" data-i18n="btn_photo">Take a photo</button>
+        <button class="ghost" type="button" id="b_pick" data-i18n="btn_file">Choose photos</button>
+      </div>
+      <input id="cam" type="file" accept="image/*" capture="environment" hidden>
+      <input id="pick" type="file" accept="image/*" multiple hidden>
+      <div class="bar" id="bar" hidden><i></i></div>
+      <p id="scanmsg" role="status"></p>
+      <p class="note" data-i18n="scan_note">The photo is read right on your phone or computer. It is not uploaded anywhere.</p>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+  <p class="or" data-i18n="scan_or">Or fill in the form yourself</p>
+  <span class="sample" id="sampletag" data-i18n="sample">Filled with a sample case. Replace it with yours.</span>
   <fieldset>
     <legend data-i18n="lg_hospital">Hospital</legend>
     <div class="grid">
@@ -165,6 +191,7 @@ section.blk>h3{font-size:30px;margin-bottom:14px}
 </div></section>
 
 
+<script src="parse.js?v=2"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -174,7 +201,7 @@ function buildPrompt(){
   const lang=$('lang').value||'English';
   return `You are my patient advocate and US medical billing expert. Help me with a hospital bill.
 
-FIRST: ask me to upload photos of my hospital bill and any letters I got (insurance denial, collections notice, Explanation of Benefits). Wait for them, or for me to say I have none. Then read each document: amounts, dates, codes, denial reason, deadlines, email addresses.
+${billText?'FIRST: the text read from my bill is at the end (scanned, may have errors; personal numbers removed). Ask me once for photos of the bill and any letters (insurance denial, collections notice, Explanation of Benefits) to double-check; if I have none, go on with the text.':'FIRST: ask me to upload photos of my hospital bill and any letters I got (insurance denial, collections notice, Explanation of Benefits). Wait for them, or for me to say I have none.'} Then read each document: amounts, dates, codes, denial reason, deadlines, email addresses.
 
 THEN do all of this, explanations in ${lang}:
 1. Billing problems: duplicate charges, upcoding, unbundling, care not received, observation vs inpatient, insurance processed wrong, No Surprises Act, balance billing, collections before a financial assistance notice (IRS 501(r): nonprofit hospitals must wait 120 days and notify about the FAP). Only what the documents or my story support.
@@ -194,7 +221,7 @@ Hospital is asking: $${val('billed')}; I already paid: $${val('paid')}
 Household: ${val('hh')} people; income $${val('inc')} per year
 My story: ${val('story')}
 
-This is general help, not legal advice; remind me to check contacts before sending.`;
+This is general help, not legal advice; remind me to check contacts before sending.${billText?'\n\nTEXT READ FROM MY BILL\n'+billText:''}`;
 }
 
 // Open the AI next to this page: on a computer, as a window on the right half of the screen.
@@ -210,7 +237,7 @@ function openSide(url){
 // ---------- Languages ----------
 // To add a language: put lang/xx.json next to en.json and add one line to lang/languages.json.
 const EN={};document.querySelectorAll('[data-i18n]').forEach(e=>EN[e.dataset.i18n]=e.textContent);
-EN.copied='Copied. Paste it into your AI';EN.copy_fail='Select the text below and copy it';
+EN.copied='Copied. Paste it into your AI';Object.assign(EN,{"scan_more":"The bill doesn't show your household size and income: add them, they decide your discount.","scan_load": "Getting the reader ready…", "scan_read": "Reading page {i} of {n}… {p}%", "scan_done": "Filled {n} fields from your bill. Check them, highlighted in orange, and fix anything that's wrong.", "scan_none": "We couldn't read the details. Try a sharper photo in good light, flat and straight, or fill in the form yourself.", "scan_fail": "The reader couldn't start. Check your internet connection and try again, or fill in the form yourself."});EN.copy_fail='Select the text below and copy it';
 let STR=EN,LANGS=[{code:'en',name:'English',ai:'English',dir:'ltr'}];
 const T=k=>STR[k]||EN[k]||'';
 const store={get(){try{return localStorage.getItem('billally_lang')}catch{return null}},set(v){try{localStorage.setItem('billally_lang',v)}catch{}}};
@@ -234,6 +261,55 @@ async function setLang(code,save){
   await setLang(pick,false);
 })();
 $('uilang').addEventListener('change',e=>setLang(e.target.value,true));
+
+// ---------- Read the bill from a photo (OCR runs in the browser, nothing is uploaded) ----------
+let billText='',ocrLib=null;
+const fill=(s,vars)=>s.replace(/\{(\w+)\}/g,(_,k)=>vars[k]);
+function loadOCR(){
+  if(ocrLib)return ocrLib;
+  ocrLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>ok(window.Tesseract);s.onerror=()=>{ocrLib=null;no(new Error('load'))};document.head.appendChild(s)});
+  return ocrLib;
+}
+function toCanvas(file){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,2200/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);ok({c,url:img.src})};img.onerror=no;img.src=URL.createObjectURL(file)})}
+const FORM_IDS=['hosp','city','dos','svc','insname','billed','paid','story'];
+async function scan(files){
+  files=[...files].filter(f=>f.type.startsWith('image/')).slice(0,6);
+  if(!files.length)return;
+  const msg=$('scanmsg'),bar=$('bar'),fillBar=x=>bar.firstElementChild.style.width=Math.round(x*100)+'%';
+  $('b_cam').disabled=$('b_pick').disabled=true;bar.hidden=false;fillBar(0);msg.textContent=T('scan_load');
+  $('thumbs').innerHTML='';
+  let text='';
+  try{
+    const Tess=await loadOCR();
+    let page=0;
+    const worker=await Tess.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text'){fillBar((page+m.progress)/files.length);msg.textContent=fill(T('scan_read'),{i:page+1,n:files.length,p:Math.round(m.progress*100)})}}});
+    for(;page<files.length;page++){
+      const {c,url}=await toCanvas(files[page]);
+      const im=document.createElement('img');im.src=url;im.alt='';$('thumbs').appendChild(im);
+      const r=await worker.recognize(c);text+='\n'+r.data.text;
+    }
+    await worker.terminate();
+  }catch(e){msg.textContent=T('scan_fail');bar.hidden=true;$('b_cam').disabled=$('b_pick').disabled=false;return}
+  fillBar(1);
+  const r=parseBill(text);
+  // Clear the sample case before filling in what we read.
+  for(const id of [...FORM_IDS,'hh','inc']){const e=$(id);if(e.value===e.defaultValue)e.value='';e.classList.remove('auto')}
+  $('ins').classList.remove('auto');
+  let n=0;
+  for(const id of FORM_IDS)if(r[id]){$(id).value=r[id];$(id).classList.add('auto');n++}
+  if(r.ins){$('ins').selectedIndex=r.ins-1;$('ins').classList.add('auto');n++}
+  billText=text.trim().length>40?redact(text.trim()).slice(0,3000):'';
+  $('sampletag').style.display='none';
+  msg.textContent=n?fill(T('scan_done'),{n})+' '+T('scan_more'):T('scan_none');
+  $('b_cam').disabled=$('b_pick').disabled=false;
+  setTimeout(()=>{bar.hidden=true},800);
+  const first=FORM_IDS.map($).find(e=>e.classList.contains('auto'));
+  if(first)first.scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('b_cam').addEventListener('click',()=>$('cam').click());
+$('b_pick').addEventListener('click',()=>$('pick').click());
+for(const id of ['cam','pick'])$(id).addEventListener('change',e=>{scan(e.target.files);e.target.value=''});
+document.addEventListener('input',e=>e.target.classList?.remove('auto'));
 
 let prompt='';
 $('f').addEventListener('submit',e=>{

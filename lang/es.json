@@ -41,5 +41,17 @@
   "copied": "Copiado. Péguelo en su IA",
   "copy_fail": "Seleccione el texto de abajo y cópielo",
   "see_prompt": "Ver exactamente lo que enviamos a su IA",
-  "disc": "BillAlly no guarda nada y no tiene cuentas. Su solicitud va directo de su navegador a la IA que usted elija, bajo las condiciones de privacidad de esa IA. Es información general preparada por IA, no asesoría legal ni financiera. Verifique los contactos antes de enviar algo."
+  "disc": "BillAlly no guarda nada y no tiene cuentas. Su solicitud va directo de su navegador a la IA que usted elija, bajo las condiciones de privacidad de esa IA. Es información general preparada por IA, no asesoría legal ni financiera. Verifique los contactos antes de enviar algo.",
+  "scan_t": "Lo más rápido: tome una foto de su factura",
+  "scan_d": "La leemos y llenamos el formulario por usted. Revise el resultado y pulse Preparar.",
+  "btn_photo": "Tomar una foto",
+  "btn_file": "Elegir fotos",
+  "scan_note": "La foto se lee en su propio teléfono o computadora. No se sube a ningún lado.",
+  "scan_or": "O llene el formulario usted mismo",
+  "scan_load": "Preparando el lector…",
+  "scan_read": "Leyendo página {i} de {n}… {p}%",
+  "scan_done": "Llenamos {n} campos con su factura. Revíselos (marcados en naranja) y corrija lo que esté mal.",
+  "scan_none": "No pudimos leer los datos. Pruebe con una foto más nítida, con buena luz, plana y derecha, o llene el formulario usted mismo.",
+  "scan_fail": "El lector no pudo iniciar. Revise su conexión a internet e intente de nuevo, o llene el formulario usted mismo.",
+  "scan_more": "La factura no muestra cuántas personas viven en su hogar ni sus ingresos: agréguelos, de eso depende su descuento."
 }
