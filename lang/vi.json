@@ -44,7 +44,6 @@
   "disc": "BillAlly không lưu gì và không có tài khoản. Yêu cầu của bạn đi thẳng từ trình duyệt đến AI bạn chọn, theo điều khoản bảo mật của AI đó. Đây là thông tin chung do AI soạn, không phải tư vấn pháp lý hay tài chính. Hãy kiểm tra thông tin liên hệ trước khi gửi.",
   "scan_t": "Nhanh nhất: chụp ảnh hóa đơn",
   "scan_d": "Chúng tôi đọc hóa đơn và điền mẫu đơn giúp bạn. Kiểm tra kết quả rồi bấm Chuẩn bị.",
-  "btn_photo": "Chụp ảnh",
   "btn_file": "Chọn ảnh",
   "scan_note": "Ảnh được đọc ngay trên điện thoại hoặc máy tính của bạn. Không tải lên bất cứ đâu.",
   "scan_or": "Hoặc tự điền mẫu đơn",
@@ -53,5 +52,6 @@
   "scan_done": "Đã điền {n} mục từ hóa đơn. Hãy kiểm tra các mục tô màu cam và sửa nếu sai.",
   "scan_none": "Không đọc được thông tin. Hãy chụp ảnh rõ hơn, đủ sáng, đặt phẳng và thẳng, hoặc tự điền mẫu đơn.",
   "scan_fail": "Không khởi động được trình đọc. Kiểm tra kết nối internet và thử lại, hoặc tự điền mẫu đơn.",
-  "scan_more": "Hóa đơn không ghi số người trong gia đình và thu nhập: hãy điền vào, chúng quyết định mức giảm của bạn."
+  "scan_more": "Hóa đơn không ghi số người trong gia đình và thu nhập: hãy điền vào, chúng quyết định mức giảm của bạn.",
+  "scan_opts": "Chụp ảnh, chọn từ thư viện hoặc tải tệp lên (JPG, PNG hoặc PDF)."
 }

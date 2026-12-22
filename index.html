@@ -91,11 +91,10 @@ legend{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:2
       <h2 id="scan_h" data-i18n="scan_t">Fastest: take a photo of your bill</h2>
       <p data-i18n="scan_d">We read it and fill in the form for you. Check the result, then press Prepare.</p>
       <div class="go">
-        <button class="btn" type="button" id="b_cam" data-i18n="btn_photo">Take a photo</button>
-        <button class="ghost" type="button" id="b_pick" data-i18n="btn_file">Choose photos</button>
+        <button class="btn" type="button" id="b_pick" data-i18n="btn_file">Choose photo</button>
       </div>
-      <input id="cam" type="file" accept="image/*" capture="environment" hidden>
-      <input id="pick" type="file" accept="image/*" multiple hidden>
+      <p class="note" data-i18n="scan_opts">Take a photo, pick one from your library, or upload a file (JPG, PNG or PDF).</p>
+      <input id="pick" type="file" accept="image/*,application/pdf,.pdf" multiple hidden>
       <div class="bar" id="bar" hidden><i></i></div>
       <p id="scanmsg" role="status"></p>
       <p class="note" data-i18n="scan_note">The photo is read right on your phone or computer. It is not uploaded anywhere.</p>
@@ -191,7 +190,7 @@ section.blk>h3{font-size:30px;margin-bottom:14px}
 </div></section>
 
 
-<script src="parse.js?v=2"></script>
+<script src="parse.js?v=3"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -272,24 +271,60 @@ function loadOCR(){
 }
 function toCanvas(file){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,2200/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);ok({c,url:img.src})};img.onerror=no;img.src=URL.createObjectURL(file)})}
 const FORM_IDS=['hosp','city','dos','svc','insname','billed','paid','story'];
+// PDF support: text PDFs are read directly, scanned PDFs are turned into images and read.
+let pdfLib=null;
+function loadPDF(){
+  if(pdfLib)return pdfLib;
+  const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  pdfLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src=base+'pdf.min.js';s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';ok(window.pdfjsLib)};s.onerror=()=>{pdfLib=null;no(new Error('load'))};document.head.appendChild(s)});
+  return pdfLib;
+}
+async function pdfPages(file,max){
+  const lib=await loadPDF();
+  const doc=await lib.getDocument({data:await file.arrayBuffer()}).promise;
+  const out=[];
+  for(let i=1;i<=Math.min(doc.numPages,max);i++){
+    const pg=await doc.getPage(i);
+    const tc=await pg.getTextContent();
+    let text='',lastY=null;
+    for(const it of tc.items){const y=Math.round(it.transform[5]);text+=(lastY!==null&&Math.abs(y-lastY)>2?'\n':' ')+it.str;lastY=y}
+    const vp=pg.getViewport({scale:1});const k=Math.min(2.5,2200/Math.max(vp.width,vp.height));
+    const v2=pg.getViewport({scale:k});const c=document.createElement('canvas');c.width=v2.width;c.height=v2.height;
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+    await pg.render({canvasContext:g,viewport:v2}).promise;
+    out.push({c,url:c.toDataURL('image/jpeg',.6),text:text.trim().length>80?text:''});
+  }
+  return out;
+}
 async function scan(files){
-  files=[...files].filter(f=>f.type.startsWith('image/')).slice(0,6);
+  files=[...files].filter(f=>f.type.startsWith('image/')||f.type==='application/pdf'||/\.pdf$/i.test(f.name));
   if(!files.length)return;
   const msg=$('scanmsg'),bar=$('bar'),fillBar=x=>bar.firstElementChild.style.width=Math.round(x*100)+'%';
-  $('b_cam').disabled=$('b_pick').disabled=true;bar.hidden=false;fillBar(0);msg.textContent=T('scan_load');
+  $('b_pick').disabled=true;bar.hidden=false;fillBar(0);msg.textContent=T('scan_load');
   $('thumbs').innerHTML='';
   let text='';
   try{
-    const Tess=await loadOCR();
-    let page=0;
-    const worker=await Tess.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text'){fillBar((page+m.progress)/files.length);msg.textContent=fill(T('scan_read'),{i:page+1,n:files.length,p:Math.round(m.progress*100)})}}});
-    for(;page<files.length;page++){
-      const {c,url}=await toCanvas(files[page]);
-      const im=document.createElement('img');im.src=url;im.alt='';$('thumbs').appendChild(im);
-      const r=await worker.recognize(c);text+='\n'+r.data.text;
+    // Collect pages: each has a canvas to read, and text if the PDF already holds it.
+    const pages=[];
+    for(const f of files){
+      if(pages.length>=6)break;
+      if(f.type.startsWith('image/'))pages.push(await toCanvas(f));
+      else pages.push(...await pdfPages(f,6-pages.length));
     }
-    await worker.terminate();
-  }catch(e){msg.textContent=T('scan_fail');bar.hidden=true;$('b_cam').disabled=$('b_pick').disabled=false;return}
+    for(const pg of pages){const im=document.createElement('img');im.src=pg.url;im.alt='';$('thumbs').appendChild(im)}
+    const need=pages.filter(pg=>!pg.text);
+    let worker=null,page=0;
+    if(need.length){
+      const Tess=await loadOCR();
+      worker=await Tess.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text'){fillBar((page+m.progress)/pages.length);msg.textContent=fill(T('scan_read'),{i:page+1,n:pages.length,p:Math.round(m.progress*100)})}}});
+    }
+    for(;page<pages.length;page++){
+      const pg=pages[page];
+      if(pg.text){text+='\n'+pg.text;fillBar((page+1)/pages.length);continue}
+      const r=await worker.recognize(pg.c);text+='\n'+r.data.text;
+    }
+    if(worker)await worker.terminate();
+  }catch(e){msg.textContent=T('scan_fail');bar.hidden=true;$('b_pick').disabled=false;return}
   fillBar(1);
   const r=parseBill(text);
   // Clear the sample case before filling in what we read.
@@ -301,14 +336,14 @@ async function scan(files){
   billText=text.trim().length>40?redact(text.trim()).slice(0,3000):'';
   $('sampletag').style.display='none';
   msg.textContent=n?fill(T('scan_done'),{n})+' '+T('scan_more'):T('scan_none');
-  $('b_cam').disabled=$('b_pick').disabled=false;
+  $('b_pick').disabled=false;
   setTimeout(()=>{bar.hidden=true},800);
   const first=FORM_IDS.map($).find(e=>e.classList.contains('auto'));
   if(first)first.scrollIntoView({behavior:'smooth',block:'center'});
 }
-$('b_cam').addEventListener('click',()=>$('cam').click());
 $('b_pick').addEventListener('click',()=>$('pick').click());
-for(const id of ['cam','pick'])$(id).addEventListener('change',e=>{scan(e.target.files);e.target.value=''});
+{const sc=document.querySelector('.scan');sc.addEventListener('dragover',e=>e.preventDefault());sc.addEventListener('drop',e=>{e.preventDefault();scan(e.dataTransfer.files)})}
+$('pick').addEventListener('change',e=>{scan(e.target.files);e.target.value=''});
 document.addEventListener('input',e=>e.target.classList?.remove('auto'));
 
 let prompt='';
